@@ -4328,8 +4328,8 @@ IceCreamAudioProcessorEditor::IceCreamAudioProcessorEditor (
     addAndMakeVisible (*content);
     setResizable (true, true);
     setResizeLimits (645, 330, 1720, 880);
-    if (auto* constrainer = getConstrainer())
-        constrainer->setFixedAspectRatio (
+    if (auto* editorConstrainer = getConstrainer())
+        editorConstrainer->setFixedAspectRatio (
             static_cast<double> (editorWidth) / editorHeight);
     setSize (static_cast<int> (std::lround (editorWidth * currentScale)),
              static_cast<int> (std::lround (editorHeight * currentScale)));

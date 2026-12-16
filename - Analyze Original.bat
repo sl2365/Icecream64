@@ -22,7 +22,7 @@ title IceCream - Analyze Original VST2
 set "PROJECT_ROOT=%~dp0"
 set "SOURCE_DIR=%PROJECT_ROOT%source\ReferenceProbe"
 set "BUILD_DIR=%PROJECT_ROOT%build-reference-probe"
-set "CMAKE_EXE=%PROJECT_ROOT%..\_Tools\cmake\_4.4.2\bin\cmake.exe"
+set "CMAKE_EXE=%PROJECT_ROOT%..\_Tools\cmake\_4.5.1\bin\cmake.exe"
 set "ORIGINAL_DLL=%PROJECT_ROOT%Icecream.dll"
 set "SAW_DATA=%PROJECT_ROOT%saw2KtableSM.dat"
 set "TRIANGLE_DATA=%PROJECT_ROOT%tri2KtableSM.dat"
@@ -93,7 +93,7 @@ exit /b 0
 :missing_cmake
 echo.
 echo ANALYSIS FAILED
-echo   - FAIL: CMake 4.4.2 was not found
+echo   - FAIL: CMake 4.5.1 was not found
 echo.
 echo Expected:
 echo   %CMAKE_EXE%

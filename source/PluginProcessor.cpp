@@ -370,9 +370,9 @@ void IceCreamAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     keyboardState.processNextMidiBuffer (
         midiMessages, 0, buffer.getNumSamples(), true);
 
-    if (auto* playHead = getPlayHead())
+    if (auto* hostPlayHead = getPlayHead())
     {
-        if (const auto position = playHead->getPosition())
+        if (const auto position = hostPlayHead->getPosition())
         {
             if (const auto bpm = position->getBpm())
                 currentTempoBpm = juce::jlimit (20.0, 400.0, *bpm);
@@ -820,7 +820,7 @@ void IceCreamAudioProcessor::processEqualizer (juce::AudioBuffer<float>& buffer)
             currentSampleRate,
             frequency,
             bandQ,
-            static_cast<double> (juce::Decibels::decibelsToGain (gainDb)));
+            static_cast<float> (juce::Decibels::decibelsToGain (gainDb)));
 
         equalizerLeft[band].setCoefficients (coefficients);
         equalizerRight[band].setCoefficients (coefficients);

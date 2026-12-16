@@ -25,7 +25,7 @@ set "BUILD_DIR=%PROJECT_ROOT%build"
 set "DIST_DIR=%PROJECT_ROOT%dist"
 set "PRESET_SOURCE_DIR=%SOURCE_DIR%\Data\Presets"
 set "PRESET_DEST_DIR=%DIST_DIR%\Icecream_Data\Presets"
-set "CMAKE_EXE=%PROJECT_ROOT%..\_Tools\cmake\_4.4.2\bin\cmake.exe"
+set "CMAKE_EXE=%PROJECT_ROOT%..\_Tools\cmake\_4.5.1\bin\cmake.exe"
 set "JUCE_CMAKE=%PROJECT_ROOT%..\_Tools\JUCE\_9.0.4\CMakeLists.txt"
 set "BUNDLE_BINARY=%BUILD_DIR%\IceCream_artefacts\Release\VST3\IceCream.vst3\Contents\x86_64-win\IceCream.vst3"
 set "FINAL_PLUGIN=%DIST_DIR%\Icecream.vst3"
@@ -78,7 +78,7 @@ echo       PASS
 echo.
 echo [3/5] Building Release VST3...
 
-"%CMAKE_EXE%" --build "%BUILD_DIR%" --config Release --target IceCream_VST3 --clean-first --parallel
+"%CMAKE_EXE%" --build "%BUILD_DIR%" --config Release --target IceCream_VST3 --clean-first --parallel 1
 if errorlevel 1 goto :build_failed
 
 if not exist "%BUNDLE_BINARY%" goto :binary_not_found
@@ -150,7 +150,7 @@ exit /b 0
 :missing_cmake
 echo.
 echo BUILD FAILED
-echo   - FAIL: CMake 4.4.2 was not found
+echo   - FAIL: CMake 4.5.1 was not found
 echo.
 echo Expected:
 echo   %CMAKE_EXE%

@@ -107,7 +107,7 @@ The included build script currently targets **Windows x64** and expects:
 
 - Windows 10 or later
 - Visual Studio Community 2026 with the **Desktop development with C++** workload
-- CMake 4.4.2
+- CMake 4.5.1
 - JUCE 9.0.4
 - Windows PowerShell
 
@@ -120,7 +120,7 @@ Project folder\
     source\
   _Tools\
     cmake\
-      _4.4.2\
+      _4.5.1\
         bin\
           cmake.exe
     JUCE\
@@ -131,7 +131,7 @@ Project folder\
 ### Build steps
 
 1. Install Visual Studio Community 2026 and its C++ desktop workload.
-2. Put CMake 4.4.2 and JUCE 9.0.4 in the locations shown above.
+2. Put CMake 4.5.1 and JUCE 9.0.4 in the locations shown above.
 3. Double-click `- Build.bat` in the project root.
 4. Wait for all five checks to report `PASS`.
 5. Find the finished plugin at `dist\IceCream.vst3`.
